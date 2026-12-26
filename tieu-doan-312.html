@@ -82,31 +82,31 @@
     </header>
     <div class="card__body">
       <div class="commanders">
-        <div class="commander" data-staff data-staff-img="assets/img/nguyenhoangnguyen.jpg" data-staff-name="Nguyễn Hoàng Nguyên" data-staff-rank="Đại úy" data-staff-role="Tiểu đoàn trưởng" data-staff-desc="Chịu trách nhiệm chỉ huy toàn bộ hoạt động của Tiểu đoàn 312.">
+        <div class="commander" data-staff data-staff-img="assets/img/nguyenhoangnguyen.jpg" data-staff-name="Nguyễn Hoàng Nguyên" data-staff-rank="Đại úy" data-staff-role="Tiểu đoàn trưởng">
           <img class="commander__img" src="assets/img/nguyenhoangnguyen.jpg" alt="Đ/c Nguyễn Hoàng Nguyên">
           <div class="commander__rank">Đại úy</div>
           <div class="commander__name">Nguyễn Hoàng Nguyên</div>
           <div class="commander__role">Tiểu đoàn trưởng</div>
         </div>
-        <div class="commander" data-staff data-staff-img="assets/img/nguyenlamtien.jpg" data-staff-name="Nguyễn Lâm Tiến" data-staff-rank="Đại úy" data-staff-role="Chính trị viên Tiểu đoàn" data-staff-desc="Phối hợp với Tiểu đoàn trưởng trong công tác chính trị, tư tưởng.">
+        <div class="commander" data-staff data-staff-img="assets/img/nguyenlamtien.jpg" data-staff-name="Nguyễn Lâm Tiến" data-staff-rank="Đại úy" data-staff-role="Chính trị viên Tiểu đoàn">
           <img class="commander__img" src="assets/img/nguyenlamtien.jpg" alt="Đ/c Nguyễn Lâm tiến">
           <div class="commander__rank">Đại úy</div>
           <div class="commander__name">Nguyễn Lâm Tiến</div>
           <div class="commander__role">Chính trị viên Tiểu đoàn</div>
         </div>
-        <div class="commander" data-staff data-staff-img="assets/img/tranquoctoan.jpg" data-staff-name="Trần Quốc Toản" data-staff-rank="Thiếu tá" data-staff-role="Phó Tiểu đoàn trưởng" data-staff-desc="Trị derecho chỉ huy trực tiếp khi Tiểu đoàn trưởng vắng mặt.">
+        <div class="commander" data-staff data-staff-img="assets/img/tranquoctoan.jpg" data-staff-name="Trần Quốc Toản" data-staff-rank="Thiếu tá" data-staff-role="Phó Tiểu đoàn trưởng">
          <img class="commander__img" src="assets/img/tranquoctoan.jpg" alt="Đ/c Trần Quốc Toản">
           <div class="commander__rank">Thiếu tá</div>
           <div class="commander__name">Trần Quốc Toản</div>
           <div class="commander__role">Phó Tiểu đoàn trưởng</div>
         </div>
-        <div class="commander" data-staff data-staff-img="assets/img/tranquocdai.jpg" data-staff-name="Trần Quốc Đại" data-staff-rank="Đại úy" data-staff-role="Chính trị viên phó Tiểu đoàn" data-staff-desc="Hỗ trợ Chính trị viên Tiểu đoàn trong công tác tư tưởng, chính trị.">
+        <div class="commander" data-staff data-staff-img="assets/img/tranquocdai.jpg" data-staff-name="Trần Quốc Đại" data-staff-rank="Đại úy" data-staff-role="Chính trị viên phó Tiểu đoàn">
           <img class="commander__img" src="assets/img/tranquocdai.jpg" alt="Đ/c Trần Quốc Đại">
           <div class="commander__rank">Đại úy</div>
           <div class="commander__name">Trần Quốc Đại</div>
           <div class="commander__role">Chính trị viên phó Tiểu đoàn</div>
         </div>
-        <div class="commander" data-staff data-staff-img="assets/img/phanvantan.jpg" data-staff-name="Phan Văn Tân" data-staff-rank="Thiếu tá" data-staff-role="Chính trị viên phó Tiểu đoàn" data-staff-desc="Hỗ trợ công tác chính trị, xây dựng Đoàn tại Tiểu đoàn.">
+        <div class="commander" data-staff data-staff-img="assets/img/phanvantan.jpg" data-staff-name="Phan Văn Tân" data-staff-rank="Thiếu tá" data-staff-role="Chính trị viên phó Tiểu đoàn">
           <img class="commander__img" src="assets/img/phanvantan.jpg" alt="Đ/c Phan Văn Tân">
           <div class="commander__rank">Thiếu tá</div>
           <div class="commander__name">Phan Văn Tân</div>
@@ -137,7 +137,6 @@
         <span class="rank" id="modalStaffRank"></span>
         <h2 id="modalStaffName"></h2>
         <span class="role" id="modalStaffRole"></span>
-        <p id="modalStaffDesc"></p>
         <div class="modal__actions">
           <button class="btn-modal btn-modal--ghost" id="modalCloseStaff2">Đóng</button>
         </div>
@@ -193,7 +192,6 @@
   const nameEl = document.getElementById('modalStaffName');
   const rankEl = document.getElementById('modalStaffRank');
   const roleEl = document.getElementById('modalStaffRole');
-  const descEl = document.getElementById('modalStaffDesc');
   const closeBtn = document.getElementById('modalCloseStaff');
   const closeBtn2 = document.getElementById('modalCloseStaff2');
 
@@ -206,7 +204,6 @@
       nameEl.textContent = btn.getAttribute('data-staff-name') || '';
       rankEl.textContent = btn.getAttribute('data-staff-rank') || '';
       roleEl.textContent = btn.getAttribute('data-staff-role') || '';
-      descEl.textContent = btn.getAttribute('data-staff-desc') || '';
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
     });
