@@ -82,25 +82,25 @@
     </header>
     <div class="card__body">
       <div class="commanders">
-        <div class="commander">
+        <div class="commander" data-staff data-staff-img="assets/img/chinh_tri_vien_tieu_doan.jpg" data-staff-name="Nguyễn Hoàng Nguyên" data-staff-rank="Đại úy" data-staff-role="Tiểu đoàn trưởng" data-staff-desc="Chịu trách nhiệm chỉ huy toàn bộ hoạt động chiến đấu, xây dựng và quản lý Tiểu đoàn 312.">
           <div class="commander__img">★</div>
           <div class="commander__rank">Đại úy</div>
           <div class="commander__name">Nguyễn Hoàng Nguyên</div>
           <div class="commander__role">Tiểu đoàn trưởng</div>
         </div>
-        <div class="commander">
+        <div class="commander" data-staff data-staff-img="assets/img/chinh_tri_vien_tieu_doan.jpg" data-staff-name="Nguyễn Lâm Tiến" data-staff-rank="Đại úy" data-staff-role="Chính trị viên Tiểu đoàn" data-staff-desc="Phối hợp với Tiểu đoàn trưởng trong công tác chính trị, tư tưởng, xây dựng Đoàn và quản lý nhân sự Tiểu đoàn 312.">
           <img class="commander__img" src="assets/img/chinh_tri_vien_tieu_doan.jpg" alt="Đ/c Nguyễn Lâm tiến">
           <div class="commander__rank">Đại úy</div>
           <div class="commander__name">Nguyễn Lâm Tiến</div>
           <div class="commander__role">Chính trị viên Tiểu đoàn</div>
-                  </div>
-        <div class="commander">
+        </div>
+        <div class="commander" data-staff data-staff-img="assets/img/chinh_tri_vien_tieu_doan.jpg" data-staff-name="Trần Quốc Toản" data-staff-rank="Thiếu tá" data-staff-role="Phó Tiểu đoàn trưởng" data-staff-desc="Trị derecho chỉ huy trực tiếp khi Tiểu đoàn trưởng không có mặt, phụ trách các domaine huấn luyện chiến đấu.">
           <div class="commander__img">★</div>
           <div class="commander__rank">Thiếu tá</div>
           <div class="commander__name">Trần Quốc Toản</div>
           <div class="commander__role">Phó Tiểu đoàn trưởng</div>
         </div>
-        <div class="commander">
+        <div class="commander" data-staff data-staff-img="assets/img/chinh_tri_vien_tieu_doan.jpg" data-staff-name="Trần Quốc Đại" data-staff-rank="Đại úy" data-staff-role="Chính trị viên phó Tiểu đoàn" data-staff-desc="Hỗ trợ Chính trị viên Tiểu đoàn trong công tác tư tưởng, chính trị và xây dựng lực lượng.">
           <div class="commander__img">★</div>
           <div class="commander__rank">Đại úy</div>
           <div class="commander__name">Trần Quốc Đại</div>
@@ -157,6 +157,69 @@
     if(pr) pr.addEventListener('click', () => window.print());
   });
 })();
+
+/* ===== MODAL CAN BO ===== */
+(function(){
+  const overlay = document.getElementById('modalStaff');
+  const btns = document.querySelectorAll('[data-staff]');
+  const imgEl = document.getElementById('modalStaffImg');
+  const nameEl = document.getElementById('modalStaffName');
+  const rankEl = document.getElementById('modalStaffRank');
+  const roleEl = document.getElementById('modalStaffRole');
+  const descEl = document.getElementById('modalStaffDesc');
+  const closeBtn = document.getElementById('modalCloseStaff');
+  const closeBtn2 = document.getElementById('modalCloseStaff2');
+
+  if(!overlay || !btns.length) return;
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      imgEl.src = btn.getAttribute('data-staff-img') || '';
+      nameEl.textContent = btn.getAttribute('data-staff-name') || '';
+      rankEl.textContent = btn.getAttribute('data-staff-rank') || '';
+      roleEl.textContent = btn.getAttribute('data-staff-role') || '';
+      descEl.textContent = btn.getAttribute('data-staff-desc') || '';
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function close(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  closeBtn?.addEventListener('click', close);
+  closeBtn2?.addEventListener('click', close);
+  overlay?.addEventListener('click', (e) => {
+    if(e.target === overlay) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && overlay.classList.contains('open')) close();
+  });
+})();
 </script>
+
+<!-- Modal chi tiết cán bộ -->
+<div class="modal-overlay" id="modalStaff" aria-hidden="true">
+  <button class="modal__close" id="modalCloseStaff" aria-label="Đóng">×</button>
+  <div class="modal" id="modalStaffContent">
+    <div class="modal__body">
+      <div class="modal__img-wrap">
+        <img id="modalStaffImg" class="modal__img" src="" alt="Cán bộ">
+      </div>
+      <div class="modal__info">
+        <span class="rank" id="modalStaffRank"></span>
+        <h2 id="modalStaffName"></h2>
+        <span class="role" id="modalStaffRole"></span>
+        <p id="modalStaffDesc"></p>
+        <div class="modal__actions">
+          <button class="btn-modal btn-modal--ghost" id="modalCloseStaff2">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
