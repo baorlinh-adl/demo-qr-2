@@ -119,6 +119,27 @@
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
+<!-- Modal chi tiết cán bộ -->
+<div class="modal-overlay" id="modalStaff" aria-hidden="true">
+  <button class="modal__close" id="modalCloseStaff" aria-label="Đóng">×</button>
+  <div class="modal" id="modalStaffContent">
+    <div class="modal__body">
+      <div class="modal__img-wrap">
+        <img id="modalStaffImg" class="modal__img" src="" alt="Cán bộ">
+      </div>
+      <div class="modal__info">
+        <span class="rank" id="modalStaffRank"></span>
+        <h2 id="modalStaffName"></h2>
+        <span class="role" id="modalStaffRole"></span>
+        <p id="modalStaffDesc"></p>
+        <div class="modal__actions">
+          <button class="btn-modal btn-modal--ghost" id="modalCloseStaff2">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   const KEY='nkkn-theme', root=document.documentElement;
@@ -201,25 +222,5 @@
 })();
 </script>
 
-<!-- Modal chi tiết cán bộ -->
-<div class="modal-overlay" id="modalStaff" aria-hidden="true">
-  <button class="modal__close" id="modalCloseStaff" aria-label="Đóng">×</button>
-  <div class="modal" id="modalStaffContent">
-    <div class="modal__body">
-      <div class="modal__img-wrap">
-        <img id="modalStaffImg" class="modal__img" src="" alt="Cán bộ">
-      </div>
-      <div class="modal__info">
-        <span class="rank" id="modalStaffRank"></span>
-        <h2 id="modalStaffName"></h2>
-        <span class="role" id="modalStaffRole"></span>
-        <p id="modalStaffDesc"></p>
-        <div class="modal__actions">
-          <button class="btn-modal btn-modal--ghost" id="modalCloseStaff2">Đóng</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
 </body>
 </html>
