@@ -560,6 +560,9 @@ svg{ width: 20px; height: 20px; flex-shrink: 0; display: block; }
 .modal__info .role{
   font-size:17px; font-weight:700; color:var(--primary); margin-bottom:10px; display:block;
 }
+.modal__info .role.sub{
+  font-size:15px; font-weight:700; color:var(--primary-strong); margin-bottom:6px; display:block;
+}
 .modal__info p{
   color:var(--ink-soft); font-size:15px; line-height:1.75;
 }

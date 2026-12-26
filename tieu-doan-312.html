@@ -82,7 +82,7 @@
     </header>
     <div class="card__body">
       <div class="commanders">
-        <div class="commander" data-staff data-staff-img="assets/img/nguyenhoangnguyen.jpg" data-staff-name="Nguyễn Hoàng Nguyên" data-staff-rank="Đại úy" data-staff-role="Tiểu đoàn trưởng">
+        <div class="commander" data-staff data-staff-img="assets/img/nguyenhoangnguyen.jpg" data-staff-name="Nguyễn Hoàng Nguyên" data-staff-rank="Đại úy" data-staff-role="Phó Bí thư Đảng ủy - Tiểu đoàn trưởng">
           <img class="commander__img" src="assets/img/nguyenhoangnguyen.jpg" alt="Đ/c Nguyễn Hoàng Nguyên">
           <div class="commander__info">
             <div class="commander__rank">Đại úy</div>
@@ -90,15 +90,15 @@
             <div class="commander__role">Phó Bí thư Đảng ủy - Tiểu đoàn trưởng</div>
           </div>
         </div>
-        <div class="commander" data-staff data-staff-img="assets/img/nguyenlamtien.jpg" data-staff-name="Nguyễn Lâm Tiến" data-staff-rank="Đại úy" data-staff-role="Chính trị viên Tiểu đoàn">
+        <div class="commander" data-staff data-staff-img="assets/img/nguyenlamtien.jpg" data-staff-name="Nguyễn Lâm Tiến" data-staff-rank="Đại úy" data-staff-role="Bí thư Đảng ủy - Chính trị viên Tiểu đoàn">
           <img class="commander__img" src="assets/img/nguyenlamtien.jpg" alt="Đ/c Nguyễn Lâm tiến">
           <div class="commander__info">
             <div class="commander__rank">Đại úy</div>
             <div class="commander__name">Nguyễn Lâm Tiến</div>
-            <div class="commander__role">Bí Thư Đảng ủy - Chính trị viên Tiểu đoàn</div>
+            <div class="commander__role">Bí thư Đảng ủy - Chính trị viên Tiểu đoàn</div>
           </div>
         </div>
-        <div class="commander" data-staff data-staff-img="assets/img/tranquoctoan.jpg" data-staff-name="Trần Quốc Toản" data-staff-rank="Thiếu tá" data-staff-role="Phó Tiểu đoàn trưởng">
+        <div class="commander" data-staff data-staff-img="assets/img/tranquoctoan.jpg" data-staff-name="Trần Quốc Toản" data-staff-rank="Thiếu tá" data-staff-role="Đảng ủy viên - Phó Tiểu đoàn trưởng">
          <img class="commander__img" src="assets/img/tranquoctoan.jpg" alt="Đ/c Trần Quốc Toản">
           <div class="commander__info">
             <div class="commander__rank">Thiếu tá</div>
@@ -147,6 +147,7 @@
         <span class="rank" id="modalStaffRank"></span>
         <h2 id="modalStaffName"></h2>
         <span class="role" id="modalStaffRole"></span>
+        <span class="role sub" id="modalStaffRole2"></span>
         <div class="modal__actions">
           <button class="btn-modal btn-modal--ghost" id="modalCloseStaff2">Đóng</button>
         </div>
@@ -202,6 +203,7 @@
   const nameEl = document.getElementById('modalStaffName');
   const rankEl = document.getElementById('modalStaffRank');
   const roleEl = document.getElementById('modalStaffRole');
+  const role2El = document.getElementById('modalStaffRole2');
   const closeBtn = document.getElementById('modalCloseStaff');
   const closeBtn2 = document.getElementById('modalCloseStaff2');
 
@@ -214,6 +216,17 @@
       nameEl.textContent = btn.getAttribute('data-staff-name') || '';
       rankEl.textContent = btn.getAttribute('data-staff-rank') || '';
       roleEl.textContent = btn.getAttribute('data-staff-role') || '';
+      const roleFull = btn.getAttribute('data-staff-role') || '';
+      if (roleFull.includes(' - ')) {
+        const [r1, r2] = roleFull.split(' - ');
+        roleEl.textContent = r1.trim();
+        role2El.textContent = r2.trim();
+        role2El.style.display = 'block';
+      } else {
+        roleEl.textContent = roleFull.trim();
+        role2El.textContent = '';
+        role2El.style.display = 'none';
+      }
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
     });
