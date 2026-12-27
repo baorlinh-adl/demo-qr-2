@@ -19,13 +19,6 @@
         <strong>Sư đoàn 330</strong>
       </span>
     </a>
-    <span class="topbar__spacer"></span>
-    <button id="shareBtn" class="icon-btn" aria-label="Chia sẻ">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-    </button>
-    <button id="printBtn" class="icon-btn" aria-label="In trang">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-    </button>
     <button id="themeBtn" class="icon-btn" aria-label="Chuyển chế độ sáng/tối"></button>
   </div>
 </header>
@@ -183,15 +176,6 @@
       window.addEventListener('scroll', s, {passive:true}); s();
       toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
     }
-    const sh=document.getElementById('shareBtn');
-    if(sh) sh.addEventListener('click', async () => {
-      try{
-        if(navigator.share) await navigator.share({title:document.title, url:location.href});
-        else await navigator.clipboard.writeText(location.href);
-      }catch(e){}
-    });
-    const pr=document.getElementById('printBtn');
-    if(pr) pr.addEventListener('click', () => window.print());
   });
 })();
 
@@ -215,15 +199,13 @@
       imgEl.src = btn.getAttribute('data-staff-img') || '';
       nameEl.textContent = btn.getAttribute('data-staff-name') || '';
       rankEl.textContent = btn.getAttribute('data-staff-rank') || '';
-      roleEl.textContent = btn.getAttribute('data-staff-role') || '';
       const roleFull = btn.getAttribute('data-staff-role') || '';
-      if (roleFull.includes(' - ')) {
-        const [r1, r2] = roleFull.split(' - ');
-        roleEl.textContent = r1.trim();
-        role2El.textContent = r2.trim();
+      const roleParts = roleFull.split(' - ').map(s => s.trim()).filter(Boolean);
+      roleEl.textContent = roleParts[0] || '';
+      if (roleParts.length > 1) {
+        role2El.textContent = roleParts.slice(1).join('\n');
         role2El.style.display = 'block';
       } else {
-        roleEl.textContent = roleFull.trim();
         role2El.textContent = '';
         role2El.style.display = 'none';
       }
